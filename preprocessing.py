@@ -28,6 +28,7 @@ def generate_data():
     df.loc[1, 'city'] = None
 
     return df, pd.Series(y, name='target')
+    
   def create_pipeline():
 
     numeric_features = ['age', 'income']
