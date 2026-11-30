@@ -19,7 +19,7 @@ def sample_data():
       data.data,
       columns=data.feature_names
   )
-   return X.iloc[:5]
+  return X.iloc[:5]
 #Test 1: Check whether model loads successfully
 def test_model_loads(model):
   assert model is not None
