@@ -86,5 +86,3 @@ if __name__ == "__main__":
 
     print("Original testing shape:", X_test.shape)
     print("Processed testing shape:", X_test_processed.shape)
-
-
