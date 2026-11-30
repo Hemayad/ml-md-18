@@ -57,11 +57,14 @@ models = {
   "Decision Tree":DecisionTreeClassifier(
     random_state=42
   ),
-  "SVM":SVC()
+   "Random Forest": RandomForestClassifier(
+      random_state=42
+  ),
+   "SVM":SVC()
 }
 #STEP 5:Define hyperparameter grids
 param_grids = {
-  "Logistic Regression":{
+  "Logistic Regression": {
     "model__C": [0.1, 1, 10],
     "model__solver": ["liblinear"]
   },
@@ -152,7 +155,7 @@ print(
       y_pred,
       target_names=data.target_names))
 print("\nConfusion Matrix:")
-print(confusion_matrix(y_test.y_pred))
+print(confusion_matrix(y_test, y_pred))
 
 #STEP 10:Save the best model
 joblib.dump(best_model, "best_model.joblib")
