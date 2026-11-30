@@ -29,7 +29,7 @@ def generate_data():
 
     return df, pd.Series(y, name='target')
     
-  def create_pipeline():
+ def create_pipeline():
 
     numeric_features = ['age', 'income']
     categorical_features = ['city', 'occupation']
@@ -70,7 +70,7 @@ if __name__ == "__main__":
         test_size=0.2,
         random_state=42
     )
-   # Create pipeline
+    # Create pipeline
     preprocessor = create_pipeline()
 
     # Fit and transform training data
