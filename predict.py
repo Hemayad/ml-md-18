@@ -40,11 +40,11 @@ input_df = pd.DataFrame(
 output = make_prediction(model,input_df)
 
 print("Model loaded successfully!")
-print("\nPrediction:",output["prediction"])
+print("\nPrediction:", output["prediction"])
 
 print("\nPrediction Probabilities:")
-print("Malignant:",output["Probabilities"]["malignant"])
-print("Benign:",output["probabilities"]["benign"])
+print("Malignant:", output["Probabilities"]["malignant"])
+print("Benign:", output["probabilities"]["benign"])
 
     
     
