@@ -30,17 +30,13 @@ def make_prediction(model, input_data):
 sample_input["mean radius"] = 15.0
 sample_input["mean texture"] = 18.0
 sample_input["mean perimeter"] = 100.0
-
 input_df = pd.DataFrame(
   [sample_input],
   columns=feature_names
 )
-
 output = make_prediction(model, input_df)
-
 print("Model loaded successfully!")
 print("\nPrediction:", output["prediction"])
-
 print("\nPrediction Probabilities:")
 print("Malignant:", output["Probabilities"]["malignant"])
 print("Benign:", output["probabilities"]["benign"])
