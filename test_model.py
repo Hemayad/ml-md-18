@@ -1,4 +1,4 @@
-# First, let's write out the predict.py file to disk
+
 predict_code = """
 import joblib
 import pandas as pd
