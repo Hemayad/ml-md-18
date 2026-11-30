@@ -44,6 +44,8 @@ def test_prediction_probabilities(model,sample_data):
   assert np.allclose(probabilities.sum(axis=1),1)
 #Test 6:Check pipeline structure
 def test_model_pipeline(model):
+  # Note: If your model is a raw classifier and not an sklearn Pipeline, this test will fail.
+  # You can adjust this assertion based on your final saved model type.
   assert hasattr(model,"named_steps")
   assert "scaler" in model.named_steps
   assert "model" in model.named_steps
