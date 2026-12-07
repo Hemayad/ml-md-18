@@ -4,8 +4,9 @@ import numpy as np
 import pandas as pd
 import pytest
 from sklearn.datasets import load_breast_cancer
+
 # Define the prediction function directly inside the notebook to avoid import issues
-def make_prediction(model, data):
+def make_prediction(model, input_data):
   prediction = model.predict(input_data)
   probabilities = model.predict_proba(input_data)
   # Since input_data could be multiple rows, we parse the first row's output for standard utility expectations
