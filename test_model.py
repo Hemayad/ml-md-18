@@ -4,9 +4,6 @@ import numpy as np
 import pandas as pd
 import pytest
 from sklearn.datasets import load_breast_cancer
-try:
-    from predict import make_prediction
-
 # Define the prediction function directly inside the notebook to avoid import issues
 def make_prediction(model, data):
   prediction = model.predict(input_data)
