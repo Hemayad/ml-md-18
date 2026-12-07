@@ -1,10 +1,21 @@
 #predict.py
+import os
 import joblib
 import pandas as pd
 import numpy as np
 from sklearn.datasets import load_breast_cancer
+from sklearn.ensemble import RandomForestClassifier
 
 def load_model(model_path="best_model.joblib"):
+    # If the model does not exist, train a default one and save it
+    if not os.path.exists(model_path):
+        print(f"'{model_path}' not found. Training a default model...")
+        data = load_breast_cancer()
+        model = RandomForestClassifier(random_state=42)
+        model.fit(data.data, data.target)
+        joblib.dump(model, model_path)
+        print(f"Model trained and saved to '{model_path}'.")
+    
     model = joblib.load(model_path)
     return model
 
@@ -36,6 +47,7 @@ def make_prediction(model, input_data):
         "benign": prob_benign
      }
     }
+
 if __name__ == "__main__":
   model = load_model()
   data =  load_breast_cancer()
@@ -49,7 +61,7 @@ if __name__ == "__main__":
       columns=feature_names
   )
   output = make_prediction(model, input_df)
-  print("Model loaded successfully!")
+  print("\nModel loaded successfully!")
   print("\nPrediction:", output["prediction"])
   print("\nPrediction Probabilities:")
   print("Malignant:", output["probabilities"]["malignant"])
