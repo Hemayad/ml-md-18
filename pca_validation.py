@@ -8,7 +8,7 @@ print("-" * 50)
 file_path = "input_data.csv"
 try:
  df = pd.read_csv(file_path)
- print*"\nDataset loaded successfully!")
+ print("\nDataset loaded successfully!")
 except FileNotFoundError:
  print("\nError: Dataset file not found!")
  print("Please place input_data.csv in the project folder.")
