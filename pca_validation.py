@@ -47,9 +47,8 @@ print("\nExplained Variance Ratio:")
 print(pca.explained_variance_ratio_)
 print("\nCumulative Explained Variance:")
 print(np.sum(pca.explained_variance_ratio_))
-print("\nVariance Preserved: {:.2f}%.format(
-      np.sum(pca.explained_variance_ratio_) * 100
-     ))
+print("\nVariance Preserved: {:.2f}%".format(
+      np.sum(pca.explained_variance_ratio_) * 100))
 #step7: create transformed dataframe
 columns = [
   f"Principal_Component_{i+1}"
