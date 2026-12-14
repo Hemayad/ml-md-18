@@ -1,0 +1,24 @@
+name: Run PCA Experiment
+
+on:
+   push:
+   workflow_dispatch:
+jobs:
+  run-pca:
+    runs-on: ubuntu-latest
+    steps:
+       - name: Checkout repository
+         uses: actions/checkout@v4
+       - name: Set up Python
+         uses: actions/setup-python@v5
+         with: 
+           python-version: '3.11'
+       - name: Install libraries
+         run: pip install pandas numpy scikit-learn
+       - name: Run PCA program
+         run: python pca_validation.py
+       - name: Upload PCA output
+         uses: actions/upload-artifact@v4
+         with:
+            name: PCA-Output
+            path: pca_output.csv
